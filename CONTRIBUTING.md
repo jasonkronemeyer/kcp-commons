@@ -26,7 +26,7 @@ upload it here.
    verified prior work and describe compatibility implications.
 3. Include focused tests for new behavior and negative cases where applicable.
    Do not claim validation or measured benefits that have not been performed.
-4. Run the package smoke tests locally:
+4. Run the smoke and profile conformance tests locally:
 
    ```sh
    python -m pip install -e ".[dev]"

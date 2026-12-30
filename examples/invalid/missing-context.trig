@@ -1,0 +1,10 @@
+@prefix : <https://example.org/kcp/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:head { :packet a np:Nanopublication ; np:hasAssertion :assertion ; np:hasProvenance :provenance ; np:hasPublicationInfo :publication . }
+:assertion { :sample :hasColor :blue . }
+:provenance { :assertion prov:wasAttributedTo :syntheticAgent ; dct:description "No evidence identified." . }
+:publication { :packet dct:rights :rightsUndetermined ; dct:accessRights :accessUndetermined ; dct:description "Not reviewed; current." . :rightsUndetermined rdfs:label "Rights undetermined." . :accessUndetermined rdfs:label "Access undetermined." . }

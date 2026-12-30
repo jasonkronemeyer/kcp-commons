@@ -1,0 +1,181 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# This target exists only to check the dataset, including an empty dataset.
+[] a sh:NodeShape ;
+    sh:targetNode <urn:kcp-commons:dataset-validation-target> ;
+    sh:sparql [
+        sh:message "The dataset must contain exactly one nanopublication." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            SELECT $this WHERE {
+              FILTER NOT EXISTS { ?nanopub a np:Nanopublication }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "The dataset must contain exactly one nanopublication." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            SELECT $this WHERE {
+              ?first a np:Nanopublication .
+              ?second a np:Nanopublication .
+              FILTER (?first != ?second)
+            }
+        """
+    ] .
+
+[] a sh:NodeShape ;
+    sh:targetClass np:Nanopublication ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path np:hasAssertion ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "A nanopublication must identify exactly one assertion graph IRI." ;
+    ] ;
+    sh:property [
+        sh:path np:hasProvenance ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "A nanopublication must identify exactly one provenance graph IRI." ;
+    ] ;
+    sh:property [
+        sh:path np:hasPublicationInfo ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "A nanopublication must identify exactly one publication-info graph IRI." ;
+    ] ;
+    sh:sparql [
+        sh:message "The nanopublication type and graph links must occur together in a distinct named head graph." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            SELECT $this WHERE {
+              $this np:hasAssertion ?a ; np:hasProvenance ?p ; np:hasPublicationInfo ?i .
+              FILTER NOT EXISTS {
+                GRAPH ?head {
+                  $this a np:Nanopublication ;
+                        np:hasAssertion ?a ; np:hasProvenance ?p ; np:hasPublicationInfo ?i .
+                }
+                FILTER (isIRI(?head) && ?head != ?a && ?head != ?p && ?head != ?i)
+              }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Assertion, provenance, and publication-info graph IRIs must be distinct." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            SELECT $this WHERE {
+              $this np:hasAssertion ?a ; np:hasProvenance ?p ; np:hasPublicationInfo ?i .
+              FILTER (?a = ?p || ?a = ?i || ?p = ?i)
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "The assertion graph must contain a triple with an IRI subject." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            SELECT $this WHERE {
+              $this np:hasAssertion ?a .
+              FILTER NOT EXISTS { GRAPH ?a { ?subject ?predicate ?object . FILTER(isIRI(?subject)) } }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "The provenance graph must attribute the assertion to an IRI." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this WHERE {
+              $this np:hasAssertion ?a ; np:hasProvenance ?p .
+              FILTER NOT EXISTS { GRAPH ?p { ?a prov:wasAttributedTo ?agent . FILTER(isIRI(?agent)) } }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "The provenance graph must describe contextual applicability and evidence status." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            PREFIX dct: <http://purl.org/dc/terms/>
+            SELECT $this WHERE {
+              $this np:hasAssertion ?a ; np:hasProvenance ?p .
+              FILTER NOT EXISTS {
+                GRAPH ?p {
+                  ?a dct:coverage ?context ; dct:description ?evidenceStatus .
+                  FILTER(isLiteral(?context) && STRLEN(STR(?context)) > 0 &&
+                         isLiteral(?evidenceStatus) && STRLEN(STR(?evidenceStatus)) > 0)
+                }
+              }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Evidence links in the provenance graph must reference IRIs." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            PREFIX cito: <http://purl.org/spar/cito/>
+            SELECT $this WHERE {
+              $this np:hasAssertion ?a ; np:hasProvenance ?p .
+              GRAPH ?p {
+                ?a ?relation ?evidence .
+                FILTER (?relation IN (cito:citesAsEvidence, cito:disagreesWith) && !isIRI(?evidence))
+              }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "The publication-info graph must contain labeled rights and access-rights resource IRIs." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            PREFIX dct: <http://purl.org/dc/terms/>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            SELECT $this WHERE {
+              $this np:hasPublicationInfo ?i .
+              FILTER NOT EXISTS {
+                GRAPH ?i {
+                  $this dct:rights ?rights ; dct:accessRights ?access .
+                  ?rights rdfs:label ?rightsLabel .
+                  ?access rdfs:label ?accessLabel .
+                  FILTER(isIRI(?rights) && isIRI(?access) &&
+                         isLiteral(?rightsLabel) && STRLEN(STR(?rightsLabel)) > 0 &&
+                         isLiteral(?accessLabel) && STRLEN(STR(?accessLabel)) > 0)
+                }
+              }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Every rights and access-rights value in the publication-info graph must be a labeled IRI." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            PREFIX dct: <http://purl.org/dc/terms/>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            SELECT $this WHERE {
+              $this np:hasPublicationInfo ?i .
+              GRAPH ?i {
+                $this ?property ?value .
+                FILTER (?property IN (dct:rights, dct:accessRights))
+                FILTER (!isIRI(?value) || NOT EXISTS {
+                  ?value rdfs:label ?label .
+                  FILTER(isLiteral(?label) && STRLEN(STR(?label)) > 0)
+                })
+              }
+            }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "The publication-info graph must describe review and lifecycle status." ;
+        sh:select """
+            PREFIX np: <http://www.nanopub.org/nschema#>
+            PREFIX dct: <http://purl.org/dc/terms/>
+            SELECT $this WHERE {
+              $this np:hasPublicationInfo ?i .
+              FILTER NOT EXISTS {
+                GRAPH ?i {
+                  $this dct:description ?status .
+                  FILTER(isLiteral(?status) && STRLEN(STR(?status)) > 0)
+                }
+              }
+            }
+        """
+    ] .

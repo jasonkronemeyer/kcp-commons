@@ -53,13 +53,16 @@ Not every field should necessarily be mandatory in every domain. Defining a mini
 | Research artifact packaging | RO-Crate and FAIR Digital Objects |
 | Integrity | Trusty URIs and established signing mechanisms |
 
-KCP should reuse these mechanisms before adding new vocabulary or infrastructure. A reference implementation may initially use Python, RDFLib, pySHACL, and pytest; these are candidate tools, not committed dependencies.
+KCP should reuse these mechanisms before adding new vocabulary or infrastructure. The experimental conformance tests use Python, RDFLib, pySHACL, and pytest; the wider technical direction remains provisional.
 
 ## Development setup
 
-The initial package targets Python 3.11 or newer and currently contains only a
-smoke-tested package skeleton; it does not implement KCP validation or packet
-processing.
+The package targets Python 3.11 or newer. The proposed
+[Profile v0.1](specification/kcp-profile-v0.1.md), its
+[SHACL shapes](schemas/kcp-shapes.ttl), and
+[synthetic examples](examples/README.md) are tested offline; there is no
+production validator or packet-processing CLI. See the
+[unreleased Phase 1 notes](RELEASE_NOTES.md) for limitations.
 
 ```sh
 python -m pip install -e ".[dev]"
@@ -108,7 +111,7 @@ docs/             Architecture decisions and project documentation
 | Evaluation | Public test methods, results, limitations, and cost analysis |
 | Research release | Revised specification and independent review |
 
-**No public release, working software, or research outcome is implied by this README.** Milestones and timing will be set with contributors.
+**No public release, production-ready software, or research outcome is implied by this README.** Milestones and timing will be set with contributors.
 
 ## What is outside scope?
 
@@ -138,7 +141,7 @@ Community-controlled, sensitive, or third-party evidence retains its own rights 
 
 ## Research provenance and attribution
 
-KCP Commons builds upon nanopublications and related research, including work on Trusty URIs, SEPIO, RO-Crate, FAIR Digital Objects, W3C PROV-O, and ODRL. Its preliminary evidence base includes a selected annotated bibliography and a 16-requirement evidence matrix. These are working research artifacts, not proof of KCP's novelty or effectiveness.
+KCP Commons builds upon nanopublications and related research, including work on Trusty URIs, SEPIO, RO-Crate, FAIR Digital Objects, W3C PROV-O, and ODRL. The provisional [16-requirement evidence matrix](research/evidence-matrix/KCP_Research_Evidence_and_Requirements_Matrix_v0.1.md) is a working research instrument, not proof of KCP's novelty or effectiveness. The separate selected annotated bibliography is not yet present.
 
 Public project documents should cite original scholarship and distinguish published findings, implementation choices, and untested hypotheses. Bibliographic discrepancies and unresolved questions should remain visible until verified.
 
