@@ -140,7 +140,7 @@ Community-controlled, sensitive, or third-party evidence retains its own rights 
 
 ## Research provenance and attribution
 
-KCP Commons builds upon nanopublications and related research, including work on Trusty URIs, SEPIO, RO-Crate, FAIR Digital Objects, W3C PROV-O, and ODRL. A selected annotated bibliography and a 16-requirement evidence matrix are referenced in the project guidance but are not present in the repository; their placeholders do not reconstruct those artifacts. They are not proof of KCP's novelty or effectiveness.
+KCP Commons builds upon nanopublications and related research, including work on Trusty URIs, SEPIO, RO-Crate, FAIR Digital Objects, W3C PROV-O, and ODRL. The provisional [16-requirement evidence matrix](research/evidence-matrix/KCP_Research_Evidence_and_Requirements_Matrix_v0.1.md) is a working research instrument, not proof of KCP's novelty or effectiveness. The separate selected annotated bibliography is not yet present.
 
 Public project documents should cite original scholarship and distinguish published findings, implementation choices, and untested hypotheses. Bibliographic discrepancies and unresolved questions should remain visible until verified.
 

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 from pyshacl import validate
-from rdflib import Dataset, Graph, Literal, Namespace
+from rdflib import Dataset, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, RDFS
 from rdflib.plugins.parsers.notation3 import BadSyntax
 
@@ -13,6 +13,7 @@ INVALID = ROOT / "examples" / "invalid"
 NP = Namespace("http://www.nanopub.org/nschema#")
 EX = Namespace("https://example.org/kcp/")
 CITO = Namespace("http://purl.org/spar/cito/")
+PROV = Namespace("http://www.w3.org/ns/prov#")
 
 INVALID_REASONS = {
     "missing-assertion.trig": "exactly one assertion graph IRI",
@@ -129,6 +130,116 @@ def test_head_triples_must_be_in_a_named_graph() -> None:
     for triple in triples:
         dataset.add(triple)
     conforms, _, text = check(dataset)
+    assert not conforms
+    assert "together in a distinct named head graph" in text
+
+
+@pytest.mark.parametrize(
+    "graph,reason",
+    [
+        (EX.head, "exactly one nanopublication"),
+        (EX.assertion, "assertion graph must contain a triple"),
+        (EX.provenance, "must attribute the assertion"),
+        (EX.publication, "labeled rights and access-rights resource IRIs"),
+    ],
+)
+def test_required_named_graphs_cannot_be_missing(graph: URIRef, reason: str) -> None:
+    dataset = load_dataset(VALID / "minimal.trig")
+    dataset.graph(graph).remove((None, None, None))
+    conforms, _, text = check(dataset)
+    assert not conforms
+    assert reason in text
+
+
+@pytest.mark.parametrize(
+    "relation,reason",
+    [
+        (NP.hasAssertion, "assertion graph must contain a triple"),
+        (NP.hasProvenance, "must attribute the assertion"),
+        (NP.hasPublicationInfo, "labeled rights and access-rights resource IRIs"),
+    ],
+)
+def test_graph_references_must_point_to_the_correct_content(
+    relation: URIRef, reason: str
+) -> None:
+    dataset = load_dataset(VALID / "minimal.trig")
+    dataset.graph(EX.head).set((EX.packet, relation, EX.nonexistentGraph))
+    conforms, _, text = check(dataset)
+    assert not conforms
+    assert reason in text
+
+
+@pytest.mark.parametrize(
+    "relation,reason",
+    [
+        (NP.hasAssertion, "exactly one assertion graph IRI"),
+        (NP.hasProvenance, "exactly one provenance graph IRI"),
+        (NP.hasPublicationInfo, "exactly one publication-info graph IRI"),
+    ],
+)
+def test_graph_references_cannot_be_literals(relation: URIRef, reason: str) -> None:
+    dataset = load_dataset(VALID / "minimal.trig")
+    dataset.graph(EX.head).set((EX.packet, relation, Literal("not a graph IRI")))
+    conforms, _, text = check(dataset)
+    assert not conforms
+    assert reason in text
+
+
+def test_head_relationships_cannot_be_split_across_graphs() -> None:
+    dataset = load_dataset(VALID / "minimal.trig")
+    triple = (EX.packet, NP.hasProvenance, EX.provenance)
+    dataset.graph(EX.head).remove(triple)
+    dataset.graph(EX.publication).add(triple)
+    conforms, _, text = check(dataset)
+    assert not conforms
+    assert "together in a distinct named head graph" in text
+
+
+def test_assertion_moved_to_provenance_graph_does_not_conform() -> None:
+    dataset = load_dataset(VALID / "minimal.trig")
+    assertion = dataset.graph(EX.assertion)
+    for triple in list(assertion):
+        assertion.remove(triple)
+        dataset.graph(EX.provenance).add(triple)
+    conforms, _, text = check(dataset)
+    assert not conforms
+    assert "assertion graph must contain a triple" in text
+
+
+def test_assertion_triple_presence_does_not_establish_a_meaningful_claim() -> None:
+    dataset = load_dataset(VALID / "minimal.trig")
+    assertion = dataset.graph(EX.assertion)
+    assertion.remove((None, None, None))
+    assertion.add((EX.assertion, PROV.wasAttributedTo, EX.syntheticAgent))
+    assert check(dataset)[0]
+
+
+def test_provenance_moved_to_assertion_graph_does_not_conform() -> None:
+    dataset = load_dataset(VALID / "minimal.trig")
+    provenance = dataset.graph(EX.provenance)
+    for triple in list(provenance):
+        provenance.remove(triple)
+        dataset.graph(EX.assertion).add(triple)
+    conforms, _, text = check(dataset)
+    assert not conforms
+    assert "must attribute the assertion" in text
+
+
+def test_flattening_during_serialization_loses_required_graph_identity() -> None:
+    original = load_dataset(VALID / "minimal.trig")
+    flattened = Graph()
+    for triple in original.triples((None, None, None)):
+        flattened.add(triple)
+    restored = Dataset(default_union=True)
+    restored.parse(data=flattened.serialize(format="turtle"), format="turtle")
+
+    assert set(original.triples((None, None, None))) == set(
+        restored.triples((None, None, None))
+    )
+    assert set(original.quads((None, None, None, None))) != set(
+        restored.quads((None, None, None, None))
+    )
+    conforms, _, text = check(restored)
     assert not conforms
     assert "together in a distinct named head graph" in text
 
