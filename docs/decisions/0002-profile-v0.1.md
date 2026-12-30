@@ -37,7 +37,8 @@ They convey no approved license, governance policy, or institutional role.
 ## Consequences and unresolved decisions
 
 - The supplied working matrix is provisional; source-by-source verification,
-  the separate annotated bibliography and the founding charter remain open.
+  the separate annotated bibliography and the previously referenced founding
+  charter remain open. The new draft charter is not a reconstruction of it.
 - Review the suitability of CiTO's citation semantics when the citing
   resource is an assertion graph, and whether SEPIO or another established
   evidence model would better represent support, contradiction, and
@@ -53,8 +54,8 @@ They convey no approved license, governance policy, or institutional role.
 - Assess SHACL engine interoperability, graph-aware validation, richer
   nanopublication conformance, and RDF serialization round trips beyond the
   tested TriG cases before claiming interoperability.
-- The founding charter, ownership, licensing, contributor terms, governance,
-  and institutional participation remain unresolved and unchanged.
+- Charter adoption, ownership, licensing, contributor terms, governance,
+  and institutional participation remain unresolved.
 
 No signing, integrity verification, evaluation gains, or production readiness
 are claimed. Further work needs human review before adoption.
