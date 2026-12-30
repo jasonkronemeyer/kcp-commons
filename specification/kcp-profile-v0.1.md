@@ -1,0 +1,118 @@
+# KCP Profile v0.1
+
+**Status: PROPOSED, experimental, and not an adopted standard.** KCP Commons
+is a research project, not a production platform or a truth certification
+system. It is not an official Quello Center or Michigan State University
+project. This document proposes an application profile over existing
+vocabularies; it does not define a foundational knowledge representation
+standard. All requirements below require human review.
+
+## Scope and input
+
+The unit of validation is **one RDF dataset containing exactly one
+nanopublication**. The nanopublication has a named head graph, an assertion
+graph, a provenance graph, and a publication-info graph, following the
+[nanopublication model](http://nanopub.org/wordpress/). Each graph has a
+distinct IRI. The packet IRI identifies the nanopublication; the assertion
+graph IRI identifies its assertion. In v0.1 an assertion is one or more
+triples, including at least one with an IRI subject. The profile does not
+establish that these triples express one atomic scientific proposition.
+
+Input examples use RDF 1.1 TriG; [the shapes](../schemas/kcp-shapes.ttl)
+validate a dataset with named graphs, not a flattened union graph. The
+reference tests use an RDFLib `Dataset(default_union=True)`, pySHACL with
+inference disabled, and SHACL-SPARQL `GRAPH` patterns. The union is used for
+target discovery; the graph patterns check the required placements. Other
+SHACL processors and dataset configurations have not been tested for
+equivalence. Input must parse successfully before SHACL runs.
+
+## Proposed minimum
+
+All constraints in this section are proposed. "Required" means required by
+this profile, not by nanopublications generally. A status of "unknown" is
+permitted; do not infer openness or consent from absent knowledge. Multiple
+values are permitted unless explicitly restricted below.
+
+| ID | Level | Location and proposed requirement |
+| --- | --- | --- |
+| KCP-01 | Required | Exactly one `np:Nanopublication` IRI per dataset. Its type and exactly one each of `np:hasAssertion`, `np:hasProvenance`, and `np:hasPublicationInfo` occur together in a distinct named head graph. Those properties identify distinct graph IRIs. |
+| KCP-02 | Required | The assertion graph contains at least one triple with an IRI subject. Its graph IRI is the assertion identifier. No particular domain predicate or claim vocabulary is mandated. |
+| KCP-03 | Required | In the provenance graph, the assertion graph IRI has `prov:wasAttributedTo` with an agent IRI. This is a declared attribution, not proof of identity or responsibility. |
+| KCP-04 | Required | In the provenance graph, the assertion graph IRI has a nonempty literal `dcterms:coverage` describing contextual applicability and a nonempty literal `dcterms:description` describing evidence status, including when evidence is unknown or absent. |
+| KCP-05 | Optional | In the provenance graph, the assertion graph IRI may use `cito:citesAsEvidence` to cite a purported supporting source and `cito:disagreesWith` to cite a source with which the assertion disagrees. Both can coexist; neither is required. These are citation relationships, not evidence-quality assessments. |
+| KCP-06 | Conditional | Each KCP-05 relationship **in the provenance graph**, when present, has an IRI object. A source may be inaccessible or governed externally; its content need not be included or retrieved. |
+| KCP-07 | Required | In the publication-info graph, the nanopublication IRI has `dcterms:rights` and `dcterms:accessRights` resource IRIs, each with a nonempty `rdfs:label` in that graph describing the stated rights and access/governance status. These may say status is undetermined. |
+| KCP-08 | Required | In the publication-info graph, the nanopublication IRI has a nonempty literal `dcterms:description` describing its review and lifecycle status, including when unknown. Retraction does not invalidate an otherwise conforming historical packet. |
+| KCP-09 | Optional | Additional provenance, evidence, uncertainty, review events, lifecycle links, rights, policy expressions, and domain context may be represented with appropriate established vocabularies. No extra predicates are required. |
+
+`dcterms:description` and `dcterms:coverage` have broad meanings. Their
+interpretation as evidence status, contextual applicability, or review and
+lifecycle status follows from the subject and graph placement specified
+above; generic Dublin Core consumers will not necessarily infer that
+interpretation. The shapes only check that nonempty literals exist: they
+cannot determine whether text actually describes the intended status, whether
+its content is adequate, or whether multiple descriptions conflict. Rights
+and access labels similarly express a claim, not verified legal authority.
+The relationship between packet rights and the rights of underlying evidence
+must be assessed separately.
+
+`cito:disagreesWith` expresses disagreement by the citing entity with a cited
+work; it is not a general-purpose evidence polarity ontology. The provisional
+use of an assertion graph as the citing entity and the choice of CiTO over
+more specific evidence models require interoperability review. Evidence links
+using these predicates outside the provenance graph are not validated as
+profile evidence relationships.
+
+## Conformance and limitations
+
+The shapes check only the constraints identified in the table: shape results
+do not establish truth, scientific validity, source quality, reliable
+attribution, authenticity, completeness, consent, or legal authority.
+They do not dereference IRIs or require underlying evidence to be public.
+A conforming packet can express a false assertion or a retracted one.
+Metadata and policy expression do not enforce rights or community governance.
+
+The profile does not validate all nanopublication conventions, RDF entailment,
+controlled vocabularies, source availability, atomicity, evidence polarity,
+or the lifecycle of the cited evidence. No signing, hashing, or canonicalization
+is defined. Additional graphs and properties are not forbidden; assertions
+about their correctness are outside this profile. In particular, processors
+must not strip, merge, or move graphs when interpreting a packet.
+
+Run all conformance cases offline after installing development dependencies:
+
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+See the [example inventory](../examples/README.md) for individual expected
+results and [architecture decision 0002](../docs/decisions/0002-profile-v0.1.md)
+for constraints and open decisions.
+
+## Research requirement traceability
+
+The referenced Research Evidence and Requirements Matrix is not present in the
+repository. **R01–R16 cannot be mapped or interpreted until its authoritative
+contents are supplied and reviewed.** KCP-01–KCP-09 are local identifiers for
+this draft, not invented replacements for R01–R16. See the explicitly
+unpopulated [matrix placeholder](../research/evidence-matrix/README.md) and
+[bibliography placeholder](../research/bibliography/README.md).
+The source-material follow-up is tracked in
+[issue #3](https://github.com/jasonkronemeyer/kcp-commons/issues/3).
+
+## Standards and prior art
+
+- [RDF 1.1 Concepts and Abstract Syntax](https://www.w3.org/TR/rdf11-concepts/)
+  and [TriG](https://www.w3.org/TR/trig/): RDF datasets and named graphs.
+- [Nanopublication model](http://nanopub.org/wordpress/): assertion,
+  provenance, and publication-info graph conventions.
+- [PROV-O](https://www.w3.org/TR/prov-o/): attribution.
+- [Dublin Core Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/):
+  coverage, descriptions, rights, and access-rights metadata.
+- [CiTO](http://purl.org/spar/cito/): citation relationship vocabulary.
+- [RDF Schema](https://www.w3.org/TR/rdf-schema/): human-readable labels.
+- [SHACL](https://www.w3.org/TR/shacl/): structural constraints.
+
+These references are prior art and vocabulary sources, not evidence that KCP
+is endorsed by their maintainers or interoperates with every implementation.
