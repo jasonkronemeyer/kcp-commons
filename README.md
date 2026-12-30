@@ -55,6 +55,22 @@ Not every field should necessarily be mandatory in every domain. Defining a mini
 
 KCP should reuse these mechanisms before adding new vocabulary or infrastructure. A reference implementation may initially use Python, RDFLib, pySHACL, and pytest; these are candidate tools, not committed dependencies.
 
+## Development setup
+
+The initial package targets Python 3.11 or newer and currently contains only a
+smoke-tested package skeleton; it does not implement KCP validation or packet
+processing.
+
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+The development and governance documents are provisional. Their presence does
+not approve a license, contributor terms, or project decision-making process.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md),
+[SECURITY.md](SECURITY.md), and the [Phase 0 foundation decision](docs/decisions/0001-phase-0-foundation.md).
+
 ## Research approach
 
 We will compare:
@@ -110,7 +126,7 @@ We welcome critical review from researchers, developers, librarians, data stewar
 - Examining accessibility, licensing, privacy, and governance assumptions.
 - Contributing examples using appropriately licensed, nonsensitive data.
 
-Before accepting external code, the project will publish `CONTRIBUTING.md`, `GOVERNANCE.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`. Until then, this README is an invitation to review the proposal, **not** a representation that a contribution process is operational.
+Initial contribution, governance, conduct, and security documents are available for review, but remain **provisional** and are not an approved or fully operational project process. Until maintainers resolve ownership, licensing, and governance, contributions must not be understood as accepted under any particular license or decision-making authority.
 
 Changes to normative requirements should document rationale, prior art, compatibility impact, and validation criteria. Negative or inconclusive findings belong in the public research record.
 

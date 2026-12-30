@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this research repository as described in its README."
+title: "KCP Commons"
+version: 0.1.0
+repository-code: "https://github.com/jasonkronemeyer/kcp-commons"
+abstract: >-
+  An open research repository investigating a proposed Knowledge Claim Packet
+  application profile. The profile is a research concept, not an adopted
+  standard or production platform.
