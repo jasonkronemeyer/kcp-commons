@@ -72,7 +72,8 @@ python -m pytest
 The development and governance documents are provisional. Their presence does
 not approve a license, contributor terms, or project decision-making process.
 See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md),
-[SECURITY.md](SECURITY.md), and the [Phase 0 foundation decision](docs/decisions/0001-phase-0-foundation.md).
+[SECURITY.md](SECURITY.md), the [draft charter](CHARTER.md), and the
+[Phase 0 foundation decision](docs/decisions/0001-phase-0-foundation.md).
 
 ## Research approach
 
@@ -135,7 +136,13 @@ Changes to normative requirements should document rationale, prior art, compatib
 
 ## Licensing (proposal)
 
-The founding charter proposes **MPL-2.0 for core software**, **CC BY 4.0 for original specifications and documentation**, and **CC0 for public test data only where the project has authority to dedicate it**. These choices are **not final**. The project must confirm ownership, contributor permissions, third-party compatibility, and whether stronger reciprocity is required before releasing licensed code or materials.
+The [draft charter](CHARTER.md) recommends **MPL-2.0 for software** and
+proposes **CC BY 4.0 for original specifications and documentation** where
+the necessary rights are available. **CC0 for public test data**, only where
+the rights holders have authority to dedicate it, remains an option. These
+choices are **not final**. The project must confirm ownership, contributor
+permissions, and compatibility before adopting licenses or releasing
+licensed code or materials.
 
 Community-controlled, sensitive, or third-party evidence retains its own rights and governance conditions. No repository license overrides those conditions.
 
