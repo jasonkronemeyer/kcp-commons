@@ -61,7 +61,8 @@ The package targets Python 3.11 or newer. The proposed
 [Profile v0.1](specification/kcp-profile-v0.1.md), its
 [SHACL shapes](schemas/kcp-shapes.ttl), and
 [synthetic examples](examples/README.md) are tested offline; there is no
-production validator or packet-processing CLI.
+production validator or packet-processing CLI. See the
+[unreleased Phase 1 notes](RELEASE_NOTES.md) for limitations.
 
 ```sh
 python -m pip install -e ".[dev]"

@@ -107,24 +107,42 @@ The table maps matrix topics to the *actual* scope of KCP-01–KCP-09, not to
 claimed research outcomes. “None” means no corresponding profile requirement,
 not that the capability is absent from the underlying standards.
 
-| Matrix ID | Matrix classification | Proposed profile mapping and present coverage |
-| --- | --- | --- |
-| R01 | A, B | KCP-01, KCP-02: graph identity and a nonempty assertion are checked; atomicity is not. A TriG round trip is tested, not general lossless export. |
-| R02 | A, B | KCP-03, KCP-09: attribution is required and additional provenance is optional. Activity, source, derivation and full lineage are not required or validated. |
-| R03 | A, C | None: integrity and authentication are not specified or implemented. |
-| R04 | A, B, C, D | KCP-04–KCP-06: evidence status and optional citation relations are represented; evidence polarity, aggregation provenance, accuracy and retrieval performance are not established. |
-| R05 | B, C, D | KCP-09 permits additional assessment information; method, assessor, date and uncertainty are not required or validated. |
-| R06 | B, C, D | KCP-09 permits extensions; statement types and model-assisted derivation chains are not specified or validated. |
-| R07 | B, C, D | KCP-04 requires a context literal, but population, timeframe, exclusions and limitations are not individually structured or validated. |
-| R08 | A, B, C, D | KCP-07 requires labeled rights and access references. Packet and source rights are not formally separated, and permissions or policy compliance are not validated. |
-| R09 | B, C, D | KCP-07 permits an access/governance description only; authority, steward, consent and community-defined restrictions are not established or validated. |
-| R10 | A, B, C, D | KCP-08 records a text lifecycle description and permits retraction; revision semantics, authorization and propagation are not implemented. |
-| R11 | A, B, C, D | KCP-01–KCP-02 use named graphs and test a TriG round trip; RO-Crate/FDO mappings and cross-implementation packaging are not specified. |
-| R12 | A, B, D | None: discovery, resolvers, persistent access and availability are outside this profile. |
-| R13 | A, B, C, D | KCP-08 requires a text review status; reviewer roles, review events and authorization are not specified or validated. |
-| R14 | B, C, D | None: AI retrieval contracts, grounded reuse and rights checks are outside this profile. |
-| R15 | B, C, D | KCP-01–KCP-09 propose structural rules and tests for one documented pySHACL configuration; cross-engine interoperability and false-rejection rates are unmeasured. |
-| R16 | D | None: authoring, review, storage and maintenance costs have not been measured. |
+### Phase 1 implementation status
+
+- **Implemented and exercised:** the shapes check the structural portions of
+  KCP-01–KCP-08, except that KCP-05's optional citation relations are not
+  required and their meaning is not checked. The
+  [conformance tests](../tests/test_profile_conformance.py) exercise valid
+  and invalid datasets and a TriG graph-preserving round trip.
+- **Partially implemented:** the matrix requirements marked **Partial** below
+  have only the explicitly described structural or metadata coverage; their
+  remaining work is deferred in the same row. No complete R01–R16 requirement
+  is claimed solely on the strength of the shapes.
+- **Deferred:** rows marked **Deferred** have no implemented requirement-level
+  functionality; KCP-09 permits additional metadata but does not validate
+  extensions. The table is the repository's tracking record for all deferred
+  portions of R01–R16, not a schedule or an approval to implement them.
+- **Empirical hypotheses:** any expected benefit, including each matrix **D**
+  classification, remains untested against a capable baseline.
+
+| Matrix ID | Matrix classification | Phase 1 status | Proposed profile mapping and remaining work |
+| --- | --- | --- | --- |
+| R01 | A, B | Partial | KCP-01, KCP-02: graph identity and a nonempty assertion are checked; atomicity is not. A TriG round trip is tested, not general lossless export. |
+| R02 | A, B | Partial | KCP-03, KCP-09: attribution is required and additional provenance is optional. Activity, source, derivation and full lineage are not required or validated. |
+| R03 | A, C | Deferred | None: integrity and authentication are not specified or implemented. |
+| R04 | A, B, C, D | Partial | KCP-04–KCP-06: evidence status and optional citation relations are represented; evidence polarity, aggregation provenance, accuracy and retrieval performance are not established. |
+| R05 | B, C, D | Deferred | KCP-09 permits additional assessment information; method, assessor, date and uncertainty are not required or validated. |
+| R06 | B, C, D | Deferred | KCP-09 permits extensions; statement types and model-assisted derivation chains are not specified or validated. |
+| R07 | B, C, D | Partial | KCP-04 requires a context literal, but population, timeframe, exclusions and limitations are not individually structured or validated. |
+| R08 | A, B, C, D | Partial | KCP-07 requires labeled rights and access references. Packet and source rights are not formally separated, and permissions or policy compliance are not validated. |
+| R09 | B, C, D | Partial | KCP-07 permits an access/governance description only; authority, steward, consent and community-defined restrictions are not established or validated. |
+| R10 | A, B, C, D | Partial | KCP-08 records a text lifecycle description and permits retraction; revision semantics, authorization and propagation are not implemented. |
+| R11 | A, B, C, D | Partial | KCP-01–KCP-02 use named graphs and test a TriG round trip; RO-Crate/FDO mappings and cross-implementation packaging are not specified. |
+| R12 | A, B, D | Deferred | None: discovery, resolvers, persistent access and availability are outside this profile. |
+| R13 | A, B, C, D | Partial | KCP-08 requires a text review status; reviewer roles, review events and authorization are not specified or validated. |
+| R14 | B, C, D | Deferred | None: AI retrieval contracts, grounded reuse and rights checks are outside this profile. |
+| R15 | B, C, D | Partial | KCP-01–KCP-09 propose structural rules and tests for one documented pySHACL configuration; cross-engine interoperability and false-rejection rates are unmeasured. |
+| R16 | D | Deferred | None: authoring, review, storage and maintenance costs have not been measured. |
 
 Rights, governance, review and lifecycle requirements are **provisional**:
 labels and descriptions cannot establish consent, legal permission, governing
