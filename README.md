@@ -1,1 +1,143 @@
-# kcp-commons
+# KCP Commons
+
+**Open, interoperable, and accountable knowledge claims.**
+
+> **Status: Proposed open-source research project, pre-release.** The Knowledge Claim Packet (KCP) is a research concept, not an adopted standard, certified truth mechanism, or production-ready implementation. This repository is intended to develop and test the concept openly. Its proposed governance, licensing, and institutional collaborations are not yet approved.
+
+## Why KCP Commons?
+
+A claim can travel far beyond the paper, dataset, institution, or community in which it originated. Along the way, its supporting evidence, methods, geographic and temporal context, uncertainty, permissions, and governing authority may become difficult to recover.
+
+**KCP Commons** investigates whether a consistent, machine-readable application profile can help a claim travel with enough information for others to inspect, interpret, challenge, revise, and responsibly reuse it.
+
+The project **builds on prior work** in nanopublications, Semantic Web standards, evidence ontologies, and research-object packaging. It does not claim to invent atomic claims, provenance, cryptographic integrity, multi-source evidence, or decentralized publication.
+
+Our central research question is:
+
+**Does a consistently specified, governance-aware KCP profile measurably improve knowledge accountability and responsible reuse compared with capable implementations of existing approaches?**
+
+## What is a Knowledge Claim Packet?
+
+A proposed KCP associates an identifiable claim with relevant, inspectable information such as:
+
+- **Assertion:** What is being claimed, and how it is represented.
+- **Evidence:** Supporting, conflicting, or qualifying sources and their relationships.
+- **Provenance:** Origin, authorship, derivation, methods, and transformations.
+- **Context:** Definitions, scope, populations, timeframes, and limitations.
+- **Assessment:** Domain-specific uncertainty or evidence-quality judgments, with attribution.
+- **Rights and governance:** Licenses, reuse conditions, stewardship, and legitimate authority.
+- **Lifecycle:** Review, challenge, revision, supersession, and retraction.
+
+Not every field should necessarily be mandatory in every domain. Defining a minimal, interoperable core and justified extensions is part of the research.
+
+**Verification is not truth.** A valid hash or signature can support integrity or attribution under stated assumptions; it cannot prove a scientific assertion correct, establish consent, or replace community judgment.
+
+## Project goals
+
+1. **Specify:** Develop an open, versioned KCP application profile using established standards where possible.
+2. **Implement:** Provide a small, modular, vendor-neutral reference implementation.
+3. **Compare:** Build a capable nanopublication baseline (**Baseline B**) and evaluate KCP against it using common tasks and datasets.
+4. **Validate:** Publish machine-checkable conformance tests and reproducible results, including negative findings.
+5. **Govern:** Develop transparent contribution practices that respect privacy, institutional authority, and Indigenous data sovereignty.
+
+## Technical direction (proposed, not finalized)
+
+| Concern | Existing foundation to evaluate |
+| --- | --- |
+| Atomic assertions | RDF and nanopublications |
+| Provenance | W3C PROV-O |
+| Evidence relationships | SEPIO and nanopublication extensions |
+| Structural validation | SHACL |
+| Interchange | RDF / JSON-LD |
+| Usage policies | W3C ODRL |
+| Research artifact packaging | RO-Crate and FAIR Digital Objects |
+| Integrity | Trusty URIs and established signing mechanisms |
+
+KCP should reuse these mechanisms before adding new vocabulary or infrastructure. A reference implementation may initially use Python, RDFLib, pySHACL, and pytest; these are candidate tools, not committed dependencies.
+
+## Research approach
+
+We will compare:
+
+- **Baseline B:** A capable nanopublication implementation with relevant existing provenance, evidence, policy, and lifecycle features.
+- **KCP-enhanced condition:** The same technical foundation with explicit profile requirements, validation rules, and documented workflows.
+
+Both conditions should use equivalent claims, evidence, tasks, and evaluation settings. Candidate measures include claim-to-evidence traceability, conflict identification, contextual applicability, rights interpretation, governance preservation, interoperability, reviewer effort, and operational cost.
+
+A proposed feasibility pilot would use approximately **50–100 appropriately licensed research claims**, subject to study-design review. These are planning targets, not a validated sample size or a completed experiment.
+
+## Planned repository layout
+
+The structure below is a roadmap; directories and tools should not be assumed to exist until committed.
+
+```text
+specification/     KCP profile, requirements, conformance rules
+schemas/           JSON-LD contexts and SHACL shapes
+src/kcp/           Reference implementation
+tests/             Conformance and interoperability tests
+examples/          Valid and invalid example packets
+research/          Evidence matrix, bibliography, evaluation protocol
+docs/             Architecture decisions and project documentation
+.github/           Issue templates and contribution workflows
+```
+
+## Project stage and roadmap
+
+| Stage | Intended output |
+| --- | --- |
+| Foundation | Charter, licensing decision, contribution and security policies |
+| Profile v0.1 | Minimal required fields, extensions, validation criteria |
+| Baseline B | Reproducible capable nanopublication implementation |
+| KCP prototype | Same foundation with KCP profile constraints |
+| Evaluation | Public test methods, results, limitations, and cost analysis |
+| Research release | Revised specification and independent review |
+
+**No public release, working software, or research outcome is implied by this README.** Milestones and timing will be set with contributors.
+
+## What is outside scope?
+
+KCP Commons does not aim to create a universal truth score, replace existing Semantic Web standards, build a general-purpose knowledge marketplace, require blockchain, or centralize sensitive evidence. Open-source software does **not** mean all knowledge processed by that software is open data.
+
+## Governance and contributions
+
+KCP Commons is proposed as an independent, community-developed initiative. **Jason Kronemeyer** is the proposed founding steward; maintainer appointments, decision rules, and any institutional roles remain to be agreed.
+
+We welcome critical review from researchers, developers, librarians, data stewards, standards contributors, and communities whose knowledge-governance requirements are implicated. Early contributions can include:
+
+- Identifying prior art or challenging a claimed research gap.
+- Reviewing the minimum profile and standards mappings.
+- Proposing reproducible conformance and interoperability tests.
+- Examining accessibility, licensing, privacy, and governance assumptions.
+- Contributing examples using appropriately licensed, nonsensitive data.
+
+Before accepting external code, the project will publish `CONTRIBUTING.md`, `GOVERNANCE.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`. Until then, this README is an invitation to review the proposal, **not** a representation that a contribution process is operational.
+
+Changes to normative requirements should document rationale, prior art, compatibility impact, and validation criteria. Negative or inconclusive findings belong in the public research record.
+
+## Licensing (proposal)
+
+The founding charter proposes **MPL-2.0 for core software**, **CC BY 4.0 for original specifications and documentation**, and **CC0 for public test data only where the project has authority to dedicate it**. These choices are **not final**. The project must confirm ownership, contributor permissions, third-party compatibility, and whether stronger reciprocity is required before releasing licensed code or materials.
+
+Community-controlled, sensitive, or third-party evidence retains its own rights and governance conditions. No repository license overrides those conditions.
+
+## Research provenance and attribution
+
+KCP Commons builds upon nanopublications and related research, including work on Trusty URIs, SEPIO, RO-Crate, FAIR Digital Objects, W3C PROV-O, and ODRL. Its preliminary evidence base includes a selected annotated bibliography and a 16-requirement evidence matrix. These are working research artifacts, not proof of KCP's novelty or effectiveness.
+
+Public project documents should cite original scholarship and distinguish published findings, implementation choices, and untested hypotheses. Bibliographic discrepancies and unresolved questions should remain visible until verified.
+
+## Institutional independence
+
+KCP Commons is **not presented as an official Quello Center or Michigan State University project**. Academic collaboration, sponsorship, governance participation, and use of institutional names require separate agreement. CDI, DOIN, and other initiatives may become collaborators or adopters without controlling the shared specification.
+
+## First decisions to make
+
+1. Confirm the project name and initial repository ownership.
+2. Approve a licensing and contributor-rights policy.
+3. Adopt a lightweight governance charter and appoint initial maintainers.
+4. Freeze a small KCP Profile v0.1 proposal and define a fair Baseline B.
+5. Publish the first reproducible conformance fixtures before claiming performance benefits.
+
+---
+
+**Project principle:** Build in the open, reuse existing standards, preserve legitimate authority, and test every claimed improvement.
